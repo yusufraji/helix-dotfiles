@@ -1,0 +1,152 @@
+[[language]]
+name = "rust"
+language-servers = ["rust-analyzer", "hx-lsp"]
+language-id = "rust"
+auto-format = true
+indent = { tab-width = 4, unit = "t" }
+
+[language.debugger]
+name = "rust-lldb"
+transport = "stdio"
+command = "rust-lldb"
+
+[[language.debugger.templates]]
+name = "binary"
+request = "launch"
+completion = [{ name = "binary", completion = "filename" }]
+args = { program = "{0}" }
+
+[[language.debugger.templates]]
+name = "binary (terminal)"
+request = "launch"
+completion = [{ name = "binary", completion = "filename" }]
+args = { program = "{0}", runInTerminal = true }
+
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = ["pid"]
+args = { pid = "{0}" }
+
+[[language.debugger.templates]]
+name = "gdbserver attach"
+request = "attach"
+completion = [
+  { name = "lldb connect url", default = "connect://localhost:3333" },
+  { name = "file", completion = "filename" },
+  "pid",
+]
+args = { attachCommands = [
+  "platform select remote-gdb-server",
+  "platform connect {0}",
+  "file {1}",
+  "attach {2}",
+] }
+
+
+[language-server.rust-analyzer]
+command = "rust-analyzer"
+# config = { rustc.source = "discover"}
+
+[language-server.rust-analyzer.config]
+check.command = "clippy"
+# To avoid running `lsp-restart` everytime i add a new
+# project dependency with `cargo add`.
+# New dependencies aren't automatically know to the lsp without
+# restarting it, which is super annoying.
+files.watcher = "server"
+# Enables rust-analyzer IDE services when rust file is not included
+# in any crates. Such as:
+# 1. Examples
+# 2. When project has feature flags, and file isn't part of default
+#    or all features.
+cargo.features = "all"
+
+[language-server.hx-lsp]
+command = "hx-lsp"
+
+# ref: https://github.com/helix-editor/helix/wiki/Debugger-Configurations
+# [language.debugger]
+# command = "rust-lldb"
+# name = "rust-lldb"
+# # port-arg = "--port {}"
+# transport = "stdio"
+
+# [[language.debugger.templates]]
+# name = "binary"
+# request = "launch"
+
+# [[language.debugger.templates.completion]]
+# completion = "filename"
+# name = "binary"
+
+# [language.debugger.templates.args]
+# program = "{0}"
+# runInTerminal = true
+
+[[language]]
+name = "html"
+scope = "source.html"
+roots = []
+file-types = ["html"]
+language-servers = [
+  "vscode-html-language-server",
+  { name = "superhtml-lsp", except-features = [
+    "format",
+  ] },
+]
+auto-format = true
+
+[language-server.superhtml-lsp]
+command = "superhtml"
+args = ["lsp"]
+[language-server.vscode-html-language-server]
+command = "vscode-html-language-server"
+args = ["--stdio"]
+config = { provideFormatter = true }
+
+[[language]]
+name = "json"
+scope = "source.json"
+roots = []
+file-types = ["json"]
+[language-server.vscode-json-language-server]
+command = "vscode-json-language-server"
+args = []
+config = {}
+[[language]]
+name = "toml"
+scope = "source.toml"
+injection-regex = "toml"
+file-types = ["toml", { glob = "Cargo.lock" }]
+comment-token = "#"
+language-servers = ["taplo"]
+formatter = { command = "taplo", args = ["format", "-"] }
+indent = { tab-width = 2, unit = "  " }
+auto-format = true
+# injection-regex = "toml"
+# file-types = ["toml"]
+# roots = []
+# comment-token = "#"
+# language-servers = { command = "taplo", args = ["lsp", "stdio"] }
+
+# [[language]]
+# name = "toml"
+# scope = "source.toml"
+
+
+# file-types = ["toml"]
+# # language-servers = ["taplo"]
+# # roots = []
+# auto-format = true
+# language-server = {command = "taplo", args = ["lsp", "stdio"] }
+[language-server.taplo]
+command = "taplo"
+args = ["lsp", "stdio"]
+
+[[language]]
+name = "nix"
+formatter = { command = "nixfmt" }
+auto-format = true
+language-servers = ["nil", "nixd"]
+indent = { tab-width = 2, unit = "  " }

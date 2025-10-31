@@ -1,0 +1,53 @@
+{
+  "thread spawn": {
+    "prefix": [
+      "spawn",
+      "tspawn"
+    ],
+    "body": [
+      "thread::spawn(move || {",
+      "\t$0",
+      "});"
+    ],
+    "description": "Insert a thread::spawn call",
+    "requires": "std::thread",
+    "scope": "expr"
+  },
+  "async tokio test": {
+  "prefix": ["atfn (Async test function)", "async test (Async test function)", "tokio test (Async test function)"],
+  "body": [
+    "#[tokio::test]",
+    "async fn ${1:name}() {",
+    "\t${2:unimplemented!();}",
+    "}"
+  ],
+  "description": "Async test with tokio runtime."
+  },
+  "public function": {
+  "prefix": ["pfn", "public function"],
+  "body": [
+    "pub fn ${1:name}(${2}) -> ${3:()} {",
+    "\t${4:todo!();}",
+    "}"
+  ],
+  "description": "Public function."
+  },
+  "public async function": {
+  "prefix": ["pafn", "public async function"],
+  "body": [
+    "pub async fn ${1:name}(${2}) -> ${3:()} {",
+    "\t${4:todo!();}",
+    "}"
+  ],
+  "description": "Public async function."
+  },
+  "async function": {
+  "prefix": ["afn", "async function"],
+  "body": [
+    "async fn ${1:name}(${2}) -> ${3:()} {",
+    "\t${4:todo!();}",
+    "}"
+  ],
+  "description": "Async function."
+  }
+}
