@@ -8,10 +8,11 @@ mouse = false
 bufferline = "always"
 auto-completion = true
 auto-format = true
-text-width = 80
+text-width = 110
 color-modes = true
 end-of-line-diagnostics = "warning"
 popup-border = "all"
+rulers = [80, 110]
 
 [editor.auto-save]
 after-delay.enable = true
