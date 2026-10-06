@@ -50,7 +50,7 @@ wrap-indicator = ""   # set wrap-indicator to "" to hide it
 render = "all"
 
 [editor.whitespace.characters]
-space = "."
+space = " "
 nbsp = "⍽"
 nnbsp = "␣"
 tab = "→"
