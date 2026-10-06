@@ -1,0 +1,6 @@
+inherits = "emacs"
+
+"comment" = { fg = "safety_orange" }
+
+[palette]
+safety_orange = "#ff6700"

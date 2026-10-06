@@ -1,4 +1,4 @@
-theme = "my_gruv"
+theme = "my_emacs"
 
 [editor]
 line-number = "relative"
